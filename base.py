@@ -10,7 +10,11 @@ PASSWORD = os.environ.get("POSGRESQL_PASSWORD")
 URL      = os.environ.get("POSGRESQL_URL")
 PORT     = os.environ.get("POSGRESQL_PORT")
 
-engine = create_engine(f"postgresql://{USER}:{PASSWORD}@{URL}:{PORT}/{DATABASE}")
-Session = sessionmaker(bind=engine)
+Base    = declarative_base()
 
-Base = declarative_base()
+def get_engine():
+    return create_engine(f"postgresql://{USER}:{PASSWORD}@{URL}:{PORT}/{DATABASE}")
+
+def get_session():
+    engine = get_engine()
+    return sessionmaker(bind=engine)()

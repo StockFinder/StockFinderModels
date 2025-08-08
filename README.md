@@ -6,15 +6,6 @@ This repo is cloned in multiple other repos / projects
 # Updated_at needs a trigger
 
 Reference: https://stackoverflow.com/questions/34818544/postgresql-how-to-add-multiple-table-for-one-trigger
-## Tables with updated_at
-- alerts
-- messages
-- products
-- products_availabilities
-- roles
-- specs
-- telegram_channels
-- users
 
 ### Trigger Function 
 ```
